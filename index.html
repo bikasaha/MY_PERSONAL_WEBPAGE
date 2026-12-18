@@ -10,6 +10,38 @@
 <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"> -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css">
+<style>
+  #service .tl-wrap {
+    box-sizing: border-box;
+    max-height: min(17rem, 55vh);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(23, 59, 99, 0.35) transparent;
+  }
+  #service .tl-wrap::-webkit-scrollbar { width: 6px; }
+  #service .tl-wrap::-webkit-scrollbar-thumb {
+    background: rgba(23, 59, 99, 0.35);
+    border-radius: 10px;
+  }
+  #service .tl-wrap:focus-visible { outline: 2px solid #173c62; outline-offset: -3px; }
+  button.service-more {
+    width: 100%; padding: 10px; border: 0; border-top: 1px solid var(--line);
+    background: #edf4f9; color: #173b63; font: inherit; font-size: .87rem;
+    font-weight: 650; cursor: pointer;
+  }
+  button.service-more:hover { background: #dceaf4; }
+  button.service-more:focus-visible { outline: 2px solid #173b63; outline-offset: -3px; }
+  .pub-list + .service-more, .volunteer-scroll + .service-more {
+    margin-top: 6px; border: 1px solid var(--line); border-radius: 12px;
+  }
+  #volunteer .volunteer-scroll { padding-bottom: 20px; }
+  .nav-brand.home-mark {
+    display: grid; place-items: center; width: 68px; height: 48px; flex: none;
+    color: #142e50; border-radius: 14px; transition: color .18s ease;
+  }
+  .nav-brand.home-mark:hover { color: #2b5684; }
+  .nav-brand.home-mark:focus-visible { outline: 2px solid #996c2f; outline-offset: 3px; }
+</style>
 </head>
 <body>
 
@@ -17,7 +49,14 @@
 
 <!-- NAVBAR -->
 <header class="navbar">
-  <div class="nav-brand">Bikash <span>Saha</span></div>
+  <a class="nav-brand home-mark" href="./" aria-label="BS – Bikash Saha home" title="Home">
+    <svg xmlns="http://www.w3.org/2000/svg" width="68" height="48" viewBox="0 0 88 62" aria-hidden="true">
+<defs><linearGradient id="bs-gold" x2=".45" y2="1"><stop stop-color="#855018"/><stop offset=".46" stop-color="#d49a38"/><stop offset="1" stop-color="#935614"/></linearGradient></defs>
+<g transform="translate(12 2) scale(.95) skewX(-17)">
+<path fill="currentColor" fill-rule="evenodd" d="M1 14L9 6H35C51 6 50 21 33 25C52 27 43 44 26 44H6L13 38V14L24 10ZM24 11V23C37 23 41 9 24 11ZM24 28V39C38 39 39 26 24 28Z"/>
+<path fill="url(#bs-gold)" d="M79 3L70 18L69 12C52 11 51 17 60 20L69 24C85 32 73 48 54 49L24 52L8 59L19 47L52 43C64 41 68 36 58 32L50 29C35 22 50 7 62 7Z"/>
+</g></svg>
+  </a>
   <ul class="nav-links">
     <li><a href="#about" class="active">About</a></li>
     <li><a href="#news">News</a></li>
@@ -613,10 +652,15 @@
     <div class="tl-card">
       <div class="tl-grp-title">Conference PC</div>
 
-      <div class="tl-wrap">
+      <div class="tl-wrap" role="region" tabindex="0" aria-label="Conference PC">
         <div class="tl">
 
           
+
+          <div class="tl-item">
+            <div class="tl-title">USENIX Security 2027</div>
+            <div class="tl-org">Artifact Evaluation Committee Member</div>
+          </div>
 
           <div class="tl-item">
             <div class="tl-title">NDSS 2027</div>
@@ -629,8 +673,8 @@
           </div>
 
           <div class="tl-item">
-            <div class="tl-title">MSR 2027, 2026 Data and Tool Showcase Track</div>
-            <div class="tl-org">Program Committee Member</div>
+            <div class="tl-title">MSR 2027, 2026</div>
+            <div class="tl-org">Data and Tool Track Committee</div>
           </div>
 
           <div class="tl-item">
@@ -652,8 +696,12 @@
     <div class="tl-card">
       <div class="tl-grp-title">Journal Reviewer</div>
 
-      <div class="tl-wrap">
+      <div class="tl-wrap" role="region" tabindex="0" aria-label="Journal Reviewer">
         <div class="tl">
+
+          <div class="tl-item">
+            <div class="tl-title">IEEE Transactions on Dependable and Secure Computing (TDSC)</div>
+          </div>
 
           <div class="tl-item">
             <div class="tl-title">Journal of Information Security and Applications (JISA)</div>
@@ -676,7 +724,7 @@
     <div class="tl-card">
       <div class="tl-grp-title">Sub-reviewer</div>
 
-      <div class="tl-wrap">
+      <div class="tl-wrap" role="region" tabindex="0" aria-label="Sub-reviewer">
         <div class="tl">
 
           <div class="tl-item">
@@ -810,7 +858,7 @@
     
     </div>
   </div>
-  <div class="scroll-hint">⌄</div>
+
 </section>
 
 
@@ -1041,5 +1089,39 @@
 </footer> -->
 
 <script src="script.js"></script>
+<script>
+document.querySelectorAll('#service .tl-wrap, .pub-list, .volunteer-scroll').forEach((list, i) => {
+  const items = [...list.querySelectorAll('.tl-item, .pub')];
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'service-more';
+  list.id ||= 'scroll-list-' + i;
+  list.tabIndex = 0;
+  button.setAttribute('aria-controls', list.id);
+  list.after(button);
+  function refresh() {
+    button.hidden = list.scrollHeight <= list.clientHeight + 1;
+    if (button.hidden) return;
+    const edge = list.getBoundingClientRect().top + list.clientTop + list.clientHeight;
+    const remaining = items.filter(item => item.getClientRects().length && item.getBoundingClientRect().bottom > edge + 1).length;
+    const end = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+    button.textContent = end ? '↑  Back to top' : remaining ?
+      '↓  Scroll for ' + remaining + ' more ' + (remaining === 1 ? 'entry' : 'entries') : '↓  Scroll down';
+  }
+  button.addEventListener('click', () => {
+    const end = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+    list.scrollTo({top: end ? 0 : list.scrollTop + list.clientHeight * .85,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
+  list.addEventListener('scroll', refresh, {passive:true});
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(refresh);
+    observer.observe(list);
+    items.forEach(item => observer.observe(item));
+  }
+  window.addEventListener('resize', refresh);
+  refresh();
+});
+</script>
 </body>
 </html>
